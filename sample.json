@@ -1,0 +1,574 @@
+{
+  "live": false,
+  "model": "fixture",
+  "stream": false,
+  "tools": false,
+  "python": "3.12.10",
+  "repeat": 2,
+  "tasks": [
+    "runs",
+    "rotate",
+    "pairs",
+    "pal",
+    "words",
+    "unique",
+    "snake",
+    "brackets",
+    "prefix",
+    "roman",
+    "vowel",
+    "longest",
+    "anagram",
+    "even",
+    "second",
+    "zeros",
+    "sums",
+    "flatten",
+    "product",
+    "maxsum",
+    "missing",
+    "balance",
+    "stock",
+    "gcd",
+    "prime",
+    "fib",
+    "power",
+    "digit",
+    "leap",
+    "bits",
+    "trailing",
+    "excel",
+    "happy",
+    "transpose",
+    "diagonal",
+    "interval",
+    "intersection",
+    "island",
+    "stairs",
+    "jump",
+    "lis",
+    "water",
+    "rob",
+    "paths",
+    "histogram",
+    "stable-deduplication",
+    "empty-average",
+    "immutable-sort",
+    "unicode-reversal",
+    "utc-leap-day"
+  ],
+  "fingerprint": "c7a9fea26190b82c967e4e904cc109c690f755c62985b0ca4099c6f9f4a6f779",
+  "metrics": {
+    "direct": {
+      "count": 100,
+      "errors": 0,
+      "passed": 0,
+      "repairs": 0,
+      "tokens": 0,
+      "seconds": 0.0007,
+      "calls": 0
+    },
+    "reflect": {
+      "count": 100,
+      "errors": 0,
+      "passed": 100,
+      "repairs": 0,
+      "tokens": 0,
+      "seconds": 0.0011,
+      "calls": 0
+    },
+    "feedback": {
+      "count": 100,
+      "errors": 0,
+      "passed": 100,
+      "repairs": 1,
+      "tokens": 0,
+      "seconds": 0.0011,
+      "calls": 0
+    },
+    "team": {
+      "count": 100,
+      "errors": 0,
+      "passed": 100,
+      "repairs": 1,
+      "tokens": 0,
+      "seconds": 0.0011,
+      "calls": 0
+    }
+  },
+  "huawei": {
+    "live": true,
+    "model": "deepseek-v4.1-flash-1017",
+    "tasks": [
+      "runs",
+      "rotate",
+      "pairs",
+      "pal",
+      "words",
+      "unique",
+      "snake",
+      "brackets",
+      "prefix",
+      "roman",
+      "vowel",
+      "longest",
+      "anagram",
+      "even",
+      "second",
+      "zeros",
+      "sums",
+      "flatten",
+      "product",
+      "maxsum",
+      "missing",
+      "balance",
+      "stock",
+      "gcd",
+      "prime",
+      "fib",
+      "power",
+      "digit",
+      "leap",
+      "bits",
+      "trailing",
+      "excel",
+      "happy",
+      "transpose",
+      "diagonal",
+      "interval",
+      "intersection",
+      "island",
+      "stairs",
+      "jump",
+      "lis",
+      "water",
+      "rob",
+      "paths",
+      "histogram",
+      "stable-deduplication",
+      "empty-average",
+      "immutable-sort",
+      "unicode-reversal",
+      "utc-leap-day"
+    ],
+    "repeat": 1,
+    "stream": false,
+    "tools": false,
+    "python": "3.12.10",
+    "metrics": {
+      "direct": {
+        "count": 50,
+        "errors": 0,
+        "passed": 50,
+        "repairs": 0,
+        "tokens": 945.7,
+        "seconds": 6.2547,
+        "calls": 1
+      },
+      "reflect": {
+        "count": 50,
+        "errors": 0,
+        "passed": 50,
+        "repairs": 0,
+        "tokens": 2415.26,
+        "seconds": 15.2809,
+        "calls": 2
+      },
+      "feedback": {
+        "count": 50,
+        "errors": 0,
+        "passed": 50,
+        "repairs": 0,
+        "tokens": 987.78,
+        "seconds": 6.265,
+        "calls": 1
+      },
+      "team": {
+        "count": 50,
+        "errors": 0,
+        "passed": 50,
+        "repairs": 0.02,
+        "tokens": 2626.98,
+        "seconds": 16.0199,
+        "calls": 2.02
+      }
+    },
+    "fingerprint": "c7a9fea26190b82c967e4e904cc109c690f755c62985b0ca4099c6f9f4a6f779"
+  },
+  "repair": {
+    "task": "island",
+    "mode": "team",
+    "live": true,
+    "model": "deepseek-v4.1-flash-1017",
+    "repairs": 1,
+    "initial_public": [
+      {
+        "args": [
+          [
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "expected": 1,
+        "actual": "SyntaxError: Unexpected identifier 'matrix'\n    at <input>:1:13\n",
+        "ok": false
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": 0,
+        "actual": "SyntaxError: Unexpected identifier 'matrix'\n    at <input>:1:13\n",
+        "ok": false
+      }
+    ],
+    "initial": "lambda matrix:(lambda ns:(exec(\"def count_components(matrix):\\n    if not matrix or not matrix[0]:\\n        return 0\\n    rows, cols = len(matrix), len(matrix[0])\\n    visited = [[False] * cols for _ in range(rows)]\\n    count = 0\\n    for i in range(rows):\\n        for j in range(cols):\\n            if matrix[i][j] == 1 and not visited[i][j]:\\n                count += 1\\n                stack = [(i, j)]\\n                visited[i][j] = True\\n                while stack:\\n                    x, y = stack.pop()\\n                    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):\\n                        nx, ny = x + dx, y + dy\\n                        if 0 <= nx < rows and 0 <= ny < cols and not visited[nx][ny] and matrix[nx][ny] == 1:\\n                            visited[nx][ny] = True\\n                            stack.append((nx, ny))\\n    return count\\n\",ns),ns[\"count_components\"](matrix))[1])({})",
+    "code": "matrix => {\n  if (!matrix || !matrix.length || !matrix[0] || !matrix[0].length) return 0;\n  const rows = matrix.length;\n  const cols = matrix[0].length;\n  const visited = Array.from({ length: rows }, () => Array(cols).fill(false));\n  let count = 0;\n  for (let i = 0; i < rows; i++) {\n    for (let j = 0; j < cols; j++) {\n      if (matrix[i][j] === 1 && !visited[i][j]) {\n        count++;\n        visited[i][j] = true;\n        const stack = [[i, j]];\n        while (stack.length) {\n          const [x, y] = stack.pop();\n          const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];\n          for (let k = 0; k < dirs.length; k++) {\n            const nx = x + dirs[k][0];\n            const ny = y + dirs[k][1];\n            if (nx >= 0 && nx < rows && ny >= 0 && ny < cols && !visited[nx][ny] && matrix[nx][ny] === 1) {\n              visited[nx][ny] = true;\n              stack.push([nx, ny]);\n            }\n          }\n        }\n      }\n    }\n  }\n  return count;\n}",
+    "public": [
+      {
+        "args": [
+          [
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "expected": 1,
+        "actual": 1,
+        "ok": true
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": 0,
+        "actual": 0,
+        "ok": true
+      }
+    ],
+    "held": [
+      {
+        "args": [
+          [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        ],
+        "expected": 2,
+        "actual": 2,
+        "ok": true
+      },
+      {
+        "args": [
+          [
+            [
+              0
+            ]
+          ]
+        ],
+        "expected": 0,
+        "actual": 0,
+        "ok": true
+      },
+      {
+        "args": [
+          [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              1
+            ]
+          ]
+        ],
+        "expected": 1,
+        "actual": 1,
+        "ok": true
+      }
+    ],
+    "events": [
+      {
+        "role": "Planner",
+        "text": "**算法**  \n遍历矩阵每个格子；遇到值为 `1` 且未访问的格子时，连通块计数加一，并用 DFS/BFS 向上下左右扩展，标记同一连通块的所有 `1` 为已访问。由于禁止修改输入，使用独立的 `visited` 矩阵，而不是把 `1` 改为 `0`。\n\n时间复杂度 `O(mn)`，空间复杂度 `O(mn)`。\n\n**边界条件**  \n- `matrix == []` 或 `matrix == [[]]`：返回 `0`。  \n- 只有一行或一列时，正常按上下左右连通统计。  \n- 全为 `0`：返回 `0`。  \n- 全为 `1`：整个矩阵为一个连通块，返回 `1`。  \n- 访问邻居时检查行列越界、是否已访问、以及值是否为 `1`。  \n- 题目保证矩形矩阵；不统计对角线方向。\n\n```python\ndef count_components(matrix):\n    if not matrix or not matrix[0]:\n        return 0\n\n    rows, cols = len(matrix), len(matrix[0])\n    visited = [[False] * cols for _ in range(rows)]\n    count = 0\n\n    for i in range(rows):\n        for j in range(cols):\n            if matrix[i][j] == 1 and not visited[i][j]:\n                count += 1\n                stack = [(i, j)]\n                visited[i][j] = True\n\n                while stack:\n                    x, y = stack.pop()\n\n                    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n                        nx, ny = x + dx, y + dy\n\n                        if (\n                            0 <= nx < rows\n                            and 0 <= ny < cols\n                            and not visited[nx][ny]\n                            and matrix[nx][ny] == 1\n                        ):\n                            visited[nx][ny] = True\n                            stack.append((nx, ny))\n\n    return count",
+        "step": 1,
+        "elapsed_ms": 12080.2,
+        "duration_ms": 12080.17,
+        "prompt_tokens": 108,
+        "completion_tokens": 2081,
+        "total_tokens": 2189
+      },
+      {
+        "role": "Coder",
+        "text": "lambda matrix:(lambda ns:(exec(\"def count_components(matrix):\\n    if not matrix or not matrix[0]:\\n        return 0\\n    rows, cols = len(matrix), len(matrix[0])\\n    visited = [[False] * cols for _ in range(rows)]\\n    count = 0\\n    for i in range(rows):\\n        for j in range(cols):\\n            if matrix[i][j] == 1 and not visited[i][j]:\\n                count += 1\\n                stack = [(i, j)]\\n                visited[i][j] = True\\n                while stack:\\n                    x, y = stack.pop()\\n                    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):\\n                        nx, ny = x + dx, y + dy\\n                        if 0 <= nx < rows and 0 <= ny < cols and not visited[nx][ny] and matrix[nx][ny] == 1:\\n                            visited[nx][ny] = True\\n                            stack.append((nx, ny))\\n    return count\\n\",ns),ns[\"count_components\"](matrix))[1])({})",
+        "step": 2,
+        "elapsed_ms": 44769.72,
+        "duration_ms": 32689.46,
+        "prompt_tokens": 566,
+        "completion_tokens": 5943,
+        "total_tokens": 6509
+      },
+      {
+        "role": "Tester",
+        "text": "[{\"args\": [[[1, 1]]], \"expected\": 1, \"actual\": \"SyntaxError: Unexpected identifier 'matrix'\\n    at <input>:1:13\\n\", \"ok\": false}, {\"args\": [[]], \"expected\": 0, \"actual\": \"SyntaxError: Unexpected identifier 'matrix'\\n    at <input>:1:13\\n\", \"ok\": false}]",
+        "step": 3,
+        "elapsed_ms": 44771.97
+      },
+      {
+        "role": "Debugger",
+        "text": "matrix => {\n  if (!matrix || !matrix.length || !matrix[0] || !matrix[0].length) return 0;\n  const rows = matrix.length;\n  const cols = matrix[0].length;\n  const visited = Array.from({ length: rows }, () => Array(cols).fill(false));\n  let count = 0;\n  for (let i = 0; i < rows; i++) {\n    for (let j = 0; j < cols; j++) {\n      if (matrix[i][j] === 1 && !visited[i][j]) {\n        count++;\n        visited[i][j] = true;\n        const stack = [[i, j]];\n        while (stack.length) {\n          const [x, y] = stack.pop();\n          const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];\n          for (let k = 0; k < dirs.length; k++) {\n            const nx = x + dirs[k][0];\n            const ny = y + dirs[k][1];\n            if (nx >= 0 && nx < rows && ny >= 0 && ny < cols && !visited[nx][ny] && matrix[nx][ny] === 1) {\n              visited[nx][ny] = true;\n              stack.push([nx, ny]);\n            }\n          }\n        }\n      }\n    }\n  }\n  return count;\n}",
+        "step": 4,
+        "elapsed_ms": 52359.76,
+        "duration_ms": 7587.73,
+        "prompt_tokens": 493,
+        "completion_tokens": 1166,
+        "total_tokens": 1659
+      },
+      {
+        "role": "Tester",
+        "text": "[{\"args\": [[[1, 1]]], \"expected\": 1, \"actual\": 1, \"ok\": true}, {\"args\": [[]], \"expected\": 0, \"actual\": 0, \"ok\": true}]",
+        "step": 5,
+        "elapsed_ms": 52360.56
+      },
+      {
+        "role": "Judge",
+        "text": "保留测试通过 3 / 3",
+        "step": 6,
+        "elapsed_ms": 52361.34
+      }
+    ],
+    "ok": true,
+    "calls": 3,
+    "tokens": 10357,
+    "seconds": 52.3614,
+    "fingerprint": "c7a9fea26190b82c967e4e904cc109c690f755c62985b0ca4099c6f9f4a6f779",
+    "repeat": 1
+  },
+  "advanced": {
+    "live": true,
+    "model": "deepseek-v4.1-flash-1017",
+    "stream": false,
+    "tools": false,
+    "repeat": 1,
+    "python": "3.12.10",
+    "tasks": [
+      "lower",
+      "money",
+      "query",
+      "bytes",
+      "page",
+      "stock-ledger",
+      "cycle",
+      "lru",
+      "window",
+      "normal",
+      "ranges",
+      "schedule",
+      "flights",
+      "circle",
+      "lcs",
+      "match",
+      "partition",
+      "cover",
+      "perm",
+      "topo",
+      "version",
+      "calendar",
+      "cutoff",
+      "round",
+      "natural",
+      "csv",
+      "expand",
+      "sessions",
+      "ledger",
+      "ranking"
+    ],
+    "fingerprint": "8d6280f2b62b2eaf9949587bb3712eee12b189a5b92c48e3162afdc1175c842f",
+    "metrics": {
+      "direct": {
+        "count": 30,
+        "errors": 0,
+        "passed": 30,
+        "repairs": 0,
+        "tokens": 3298.2,
+        "seconds": 20.5953,
+        "calls": 1,
+        "completed": 30,
+        "initial": 30,
+        "fixed": 0,
+        "lost": 0,
+        "missed": 0,
+        "repair_rounds": 0,
+        "tokens_total": 98946,
+        "calls_total": 30,
+        "seconds_total": 617.8581,
+        "cases": 796,
+        "cases_passed": 796
+      },
+      "reflect": {
+        "count": 30,
+        "errors": 0,
+        "passed": 29,
+        "repairs": 0,
+        "tokens": 7775.7667,
+        "seconds": 47.0883,
+        "calls": 2,
+        "completed": 30,
+        "initial": 30,
+        "fixed": 0,
+        "lost": 1,
+        "missed": 0,
+        "repair_rounds": 0,
+        "tokens_total": 233273,
+        "calls_total": 60,
+        "seconds_total": 1412.6485,
+        "cases": 796,
+        "cases_passed": 781
+      },
+      "feedback": {
+        "count": 30,
+        "errors": 0,
+        "passed": 30,
+        "repairs": 0,
+        "tokens": 2899.5,
+        "seconds": 19.4859,
+        "calls": 1,
+        "completed": 30,
+        "initial": 30,
+        "fixed": 0,
+        "lost": 0,
+        "missed": 0,
+        "repair_rounds": 0,
+        "tokens_total": 86985,
+        "calls_total": 30,
+        "seconds_total": 584.5775,
+        "cases": 796,
+        "cases_passed": 796
+      },
+      "team": {
+        "count": 30,
+        "errors": 0,
+        "passed": 30,
+        "repairs": 0,
+        "tokens": 6532.4667,
+        "seconds": 38.7766,
+        "calls": 2,
+        "completed": 30,
+        "initial": 30,
+        "fixed": 0,
+        "lost": 0,
+        "missed": 0,
+        "repair_rounds": 0,
+        "tokens_total": 195974,
+        "calls_total": 60,
+        "seconds_total": 1163.2974,
+        "cases": 796,
+        "cases_passed": 796
+      }
+    },
+    "categories": {
+      "修复": {
+        "direct": 10,
+        "reflect": 10,
+        "feedback": 10,
+        "team": 10
+      },
+      "算法": {
+        "direct": 10,
+        "reflect": 10,
+        "feedback": 10,
+        "team": 10
+      },
+      "边界": {
+        "direct": 5,
+        "reflect": 4,
+        "feedback": 5,
+        "team": 5
+      },
+      "组合": {
+        "direct": 5,
+        "reflect": 5,
+        "feedback": 5,
+        "team": 5
+      }
+    },
+    "targetTasks": 30,
+    "paired": {
+      "direct": {
+        "count": 30,
+        "errors": 0,
+        "passed": 30,
+        "repairs": 0,
+        "tokens": 3298.2,
+        "seconds": 20.5953,
+        "calls": 1
+      },
+      "reflect": {
+        "count": 30,
+        "errors": 0,
+        "passed": 29,
+        "repairs": 0,
+        "tokens": 7775.7667,
+        "seconds": 47.0883,
+        "calls": 2
+      },
+      "feedback": {
+        "count": 30,
+        "errors": 0,
+        "passed": 30,
+        "repairs": 0,
+        "tokens": 2899.5,
+        "seconds": 19.4859,
+        "calls": 1
+      },
+      "team": {
+        "count": 30,
+        "errors": 0,
+        "passed": 30,
+        "repairs": 0,
+        "tokens": 6532.4667,
+        "seconds": 38.7766,
+        "calls": 2
+      }
+    },
+    "categoryTotals": {
+      "修复": 10,
+      "算法": 10,
+      "边界": 5,
+      "组合": 5
+    },
+    "recordCount": 120,
+    "completeOutputs": 120,
+    "timeoutCount": 6,
+    "regression": {
+      "input": [
+        "a",
+        "1"
+      ],
+      "before": [
+        "1",
+        "a"
+      ],
+      "after": [
+        "a",
+        "1"
+      ],
+      "initial": "((arr)=>arr.map((s,i)=>({s,i,g:(s.match(/[0-9]+|[A-Za-z]+/g)||[]).map(v=>{const d=v.charCodeAt(0)<58;return {t:d?0:1,k:d?(v.replace(/^0+/,'')||'0'):v.toLowerCase()}})})).sort((x,y)=>{const A=x.g,B=y.g,n=Math.min(A.length,B.length);for(let i=0;i<n;i++){const p=A[i],q=B[i];if(p.t!==q.t)return p.t-q.t;let c;if(p.t===0){if(p.k.length!==q.k.length)c=p.k.length-q.k.length;else c=p.k<q.k?-1:p.k>q.k?1:0}else c=p.k<q.k?-1:p.k>q.k?1:0;if(c)return c}if(A.length!==B.length)return A.length-B.length;return x.i-y.i}).map(x=>x.s))",
+      "code": "arr=>arr.map((s,i)=>({s,i,g:(s.match(/[0-9]+|[A-Za-z]+/g)||[]).map(v=>{const d=v.charCodeAt(0)<58;return{d,k:d?(v.replace(/^0+/,'')||'0'):v.toLowerCase()}})})).sort((a,b)=>{const A=a.g,B=b.g,n=Math.min(A.length,B.length);for(let i=0;i<n;i++){const p=A[i],q=B[i];if(p.d!==q.d)return p.d?1:-1;let c;if(p.d)c=p.k.length-q.k.length||(p.k<q.k?-1:p.k>q.k?1:0);else c=p.k<q.k?-1:p.k>q.k?1:0;if(c)return c}return A.length-B.length||a.i-b.i}).map(o=>o.s)",
+      "failedPublic": 1,
+      "failedHeld": 14
+    }
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "live": true,
+  "model": "deepseek-v4.1-flash-1017",
+  "stream": false,
+  "tools": false,
+  "repeat": 1,
+  "python": "3.12.10",
+  "tasks": [
+    "lower",
+    "money",
+    "query",
+    "bytes",
+    "page",
+    "stock-ledger",
+    "cycle",
+    "lru",
+    "window",
+    "normal",
+    "ranges",
+    "schedule",
+    "flights",
+    "circle",
+    "lcs",
+    "match",
+    "partition",
+    "cover",
+    "perm",
+    "topo",
+    "version",
+    "calendar",
+    "cutoff",
+    "round",
+    "natural",
+    "csv",
+    "expand",
+    "sessions",
+    "ledger",
+    "ranking"
+  ],
+  "fingerprint": "8d6280f2b62b2eaf9949587bb3712eee12b189a5b92c48e3162afdc1175c842f",
+  "metrics": {
+    "direct": {
+      "count": 30,
+      "errors": 0,
+      "passed": 30,
+      "repairs": 0,
+      "tokens": 3298.2,
+      "seconds": 20.5953,
+      "calls": 1,
+      "completed": 30,
+      "initial": 30,
+      "fixed": 0,
+      "lost": 0,
+      "missed": 0,
+      "repair_rounds": 0,
+      "tokens_total": 98946,
+      "calls_total": 30,
+      "seconds_total": 617.8581,
+      "cases": 796,
+      "cases_passed": 796
+    },
+    "reflect": {
+      "count": 30,
+      "errors": 0,
+      "passed": 29,
+      "repairs": 0,
+      "tokens": 7775.7667,
+      "seconds": 47.0883,
+      "calls": 2,
+      "completed": 30,
+      "initial": 30,
+      "fixed": 0,
+      "lost": 1,
+      "missed": 0,
+      "repair_rounds": 0,
+      "tokens_total": 233273,
+      "calls_total": 60,
+      "seconds_total": 1412.6485,
+      "cases": 796,
+      "cases_passed": 781
+    },
+    "feedback": {
+      "count": 30,
+      "errors": 0,
+      "passed": 30,
+      "repairs": 0,
+      "tokens": 2899.5,
+      "seconds": 19.4859,
+      "calls": 1,
+      "completed": 30,
+      "initial": 30,
+      "fixed": 0,
+      "lost": 0,
+      "missed": 0,
+      "repair_rounds": 0,
+      "tokens_total": 86985,
+      "calls_total": 30,
+      "seconds_total": 584.5775,
+      "cases": 796,
+      "cases_passed": 796
+    },
+    "team": {
+      "count": 30,
+      "errors": 0,
+      "passed": 30,
+      "repairs": 0,
+      "tokens": 6532.4667,
+      "seconds": 38.7766,
+      "calls": 2,
+      "completed": 30,
+      "initial": 30,
+      "fixed": 0,
+      "lost": 0,
+      "missed": 0,
+      "repair_rounds": 0,
+      "tokens_total": 195974,
+      "calls_total": 60,
+      "seconds_total": 1163.2974,
+      "cases": 796,
+      "cases_passed": 796
+    }
+  },
+  "categories": {
+    "修复": {
+      "direct": 10,
+      "reflect": 10,
+      "feedback": 10,
+      "team": 10
+    },
+    "算法": {
+      "direct": 10,
+      "reflect": 10,
+      "feedback": 10,
+      "team": 10
+    },
+    "边界": {
+      "direct": 5,
+      "reflect": 4,
+      "feedback": 5,
+      "team": 5
+    },
+    "组合": {
+      "direct": 5,
+      "reflect": 5,
+      "feedback": 5,
+      "team": 5
+    }
+  },
+  "targetTasks": 30,
+  "paired": {
+    "direct": {
+      "count": 30,
+      "errors": 0,
+      "passed": 30,
+      "repairs": 0,
+      "tokens": 3298.2,
+      "seconds": 20.5953,
+      "calls": 1
+    },
+    "reflect": {
+      "count": 30,
+      "errors": 0,
+      "passed": 29,
+      "repairs": 0,
+      "tokens": 7775.7667,
+      "seconds": 47.0883,
+      "calls": 2
+    },
+    "feedback": {
+      "count": 30,
+      "errors": 0,
+      "passed": 30,
+      "repairs": 0,
+      "tokens": 2899.5,
+      "seconds": 19.4859,
+      "calls": 1
+    },
+    "team": {
+      "count": 30,
+      "errors": 0,
+      "passed": 30,
+      "repairs": 0,
+      "tokens": 6532.4667,
+      "seconds": 38.7766,
+      "calls": 2
+    }
+  },
+  "categoryTotals": {
+    "修复": 10,
+    "算法": 10,
+    "边界": 5,
+    "组合": 5
+  },
+  "recordCount": 120,
+  "completeOutputs": 120,
+  "timeoutCount": 6,
+  "regression": {
+    "input": [
+      "a",
+      "1"
+    ],
+    "before": [
+      "1",
+      "a"
+    ],
+    "after": [
+      "a",
+      "1"
+    ],
+    "initial": "((arr)=>arr.map((s,i)=>({s,i,g:(s.match(/[0-9]+|[A-Za-z]+/g)||[]).map(v=>{const d=v.charCodeAt(0)<58;return {t:d?0:1,k:d?(v.replace(/^0+/,'')||'0'):v.toLowerCase()}})})).sort((x,y)=>{const A=x.g,B=y.g,n=Math.min(A.length,B.length);for(let i=0;i<n;i++){const p=A[i],q=B[i];if(p.t!==q.t)return p.t-q.t;let c;if(p.t===0){if(p.k.length!==q.k.length)c=p.k.length-q.k.length;else c=p.k<q.k?-1:p.k>q.k?1:0}else c=p.k<q.k?-1:p.k>q.k?1:0;if(c)return c}if(A.length!==B.length)return A.length-B.length;return x.i-y.i}).map(x=>x.s))",
+    "code": "arr=>arr.map((s,i)=>({s,i,g:(s.match(/[0-9]+|[A-Za-z]+/g)||[]).map(v=>{const d=v.charCodeAt(0)<58;return{d,k:d?(v.replace(/^0+/,'')||'0'):v.toLowerCase()}})})).sort((a,b)=>{const A=a.g,B=b.g,n=Math.min(A.length,B.length);for(let i=0;i<n;i++){const p=A[i],q=B[i];if(p.d!==q.d)return p.d?1:-1;let c;if(p.d)c=p.k.length-q.k.length||(p.k<q.k?-1:p.k>q.k?1:0);else c=p.k<q.k?-1:p.k>q.k?1:0;if(c)return c}return A.length-B.length||a.i-b.i}).map(o=>o.s)",
+    "failedPublic": 1,
+    "failedHeld": 14
+  }
+}

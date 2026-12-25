@@ -1,0 +1,197 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CodePilot · 编程实验室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:#192238;font:15px/1.65 "Microsoft YaHei",sans-serif}
+header,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{background:#121a31;color:white;padding:17px max(5%,(100% - 1160px)/2)}
+b{font:700 22px Consolas}i,#badge{color:#86eedc;font-style:normal}main{width:min(90%,1160px);margin:30px auto}
+h1{font-size:28px;margin:0}h2{font-size:16px;margin:0 0 14px}small,label{color:#65718a;font-size:13px}
+section{background:white;border:1px solid #dfe3ed;padding:22px;border-radius:14px;margin-top:18px}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:18px}
+select,button,textarea{font:inherit;border-radius:8px;padding:10px 14px;border:1px solid #d9dfea;background:white;color:inherit;max-width:100%}
+select,textarea{display:block;width:100%;margin-top:5px}label{flex:1;min-width:170px}button{background:#5144cf;color:white;border:0;cursor:pointer;font-weight:bold;padding:12px 24px}button:disabled{opacity:.55}
+pre{background:#151e34;color:#aeefde;padding:20px;border-radius:10px;font:15px/1.65 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;min-height:110px}
+article{border-left:2px solid #d4d1fb;padding:0 0 15px 17px;overflow-wrap:anywhere}strong{color:#544bc8;font: bold 15px Consolas}article div{white-space:pre-wrap;font-size:14px}
+.row{padding:8px 0;border-bottom:1px solid #edf0f7;overflow-wrap:anywhere;font:14px/1.7 Consolas,monospace}
+.pass{color:#04775e}.fail{color:#c44328}summary{cursor:pointer}
+@media(max-width:800px){.grid{display:block}main{margin:18px auto}section{padding:15px}}
+nav{display:flex;gap:6px;margin-top:20px;flex-wrap:wrap}
+nav button{background:transparent;color:#65718a;padding:8px 17px}
+nav button.active{background:#e5e4ff;color:#4134b4}
+table{border-collapse:collapse;width:100%;white-space:nowrap;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:16px 12px;border-bottom:1px solid #edf0f7}
+th{color:#65718a;font-size:13px}td:first-child,th:first-child{text-align:left}
+progress{accent-color:#5144cf;width:90px;margin-right:10px}
+#summary{overflow:auto}#preview{overflow-wrap:anywhere;white-space:pre-wrap}
+#load{cursor:pointer;color:#5144cf;text-align:right}
+#connection input{display:block;width:100%;padding:10px;margin:6px 0 14px;border:1px solid #cbd2e4;border-radius:8px;font:15px Consolas}
+#connection summary{font-weight:bold;color:#4134b4}
+#connection small{display:block;margin:12px 0}
+</style>
+<header><b><i>&lt;/&gt;</i> CodePilot</b><small id="badge"></small></header>
+<main><div class="bar"><h1>编程实验室</h1><small>JavaScript · 函数级评测</small></div>
+<nav><button id="lab" class="active">单题调试</button><button id="bench">对照实验</button></nav>
+<section id="summary" hidden>
+<div class="bar"><h2>四组策略对照</h2><label id="load">导入 .summary.json<input id="file" hidden type="file" accept=".json"></label></div>
+<nav><button id="actual">基础题实测</button><button id="advanced" hidden>进阶题实测</button><button id="fixture">离线回归</button><button id="replay">回放岛屿数量修复 · 不调用模型</button></nav>
+<p id="source"></p><small id="warning"></small>
+<table><thead><tr><th>策略</th><th>任务通过率</th><th>通过 / 总数</th><th>平均耗时</th><th>平均修复轮数</th><th>平均调用</th><th>平均 Token</th><th>错误</th></tr></thead><tbody id="rows"></tbody></table>
+<p><small id="stamp"></small></p>
+<div id="paired" hidden>
+<h2>四组均返回代码的题目</h2>
+<p id="scope"></p>
+<table><thead><tr><th>策略</th><th>通过 / 同题数</th><th>平均耗时</th><th>平均 Token</th></tr></thead><tbody id="matched"></tbody></table>
+<div id="regression" hidden>
+<h2 style="margin-top:24px">自我反思案例 · 稳定自然排序</h2>
+<p id="reason"></p>
+<details><summary>查看初稿和终稿 · 仅回放历史记录</summary>
+<p class="pass" id="oldResult"></p><pre id="oldCode"></pre>
+<p class="fail" id="newResult"></p><pre id="newCode"></pre></details>
+</div>
+</div>
+</section>
+<div id="workspace">
+<section id="connection" hidden>
+<details id="setup" open><summary>连接华为云 MaaS</summary>
+<small>请核对华为云控制台中的地址。测试时会向该地址发送 API Key 和一条“仅回复 OK”的请求，可能计费。连接仅保留在本地服务内存中，关闭页面后仍有效。</small>
+<label>接口 URL（含版本号的基础地址或完整 /chat/completions 地址）<input id="endpoint" type="url" placeholder="https://…" autocomplete="off" spellcheck="false"></label>
+<label>模型名称<input id="model" autocomplete="off" spellcheck="false"></label>
+<label>API Key<input id="secret" type="password" autocomplete="off" placeholder="只在此处输入"></label>
+<button id="connect">连接并测试 1 次</button>
+</details>
+<div class="bar"><span id="status" role="status"></span><button id="disconnect" hidden>断开并清除密钥</button></div>
+</section>
+<section><div class="bar" style="align-items:end"><label>编程任务<select id="task"></select></label><label>实验策略<select id="mode"></select></label><button id="run">运行实验 →</button></div>
+<p id="desc"></p><strong id="replayed" hidden>已载入华为云历史记录 · 本次回放未调用模型</strong><div id="custom" hidden><textarea id="spec">输入整数，返回它的平方。</textarea>
+<small>测试格式为 [参数列表, 期望值]，最后一条仅用于最终评分</small>
+<textarea id="cases">[[[2],4], [[-3],9], [[0],0]]</textarea></div>
+<small id="note"></small></section>
+<div class="grid"><section><h2>执行轨迹</h2><div id="events"></div><div id="preview"></div></section>
+<section><div class="bar"><h2>生成代码</h2><small id="stats"></small></div><pre id="code"></pre>
+<details id="before" hidden><summary>查看初始版本</summary><pre id="initial"></pre></details>
+<h2 style="margin-top:20px" id="score"></h2><div id="tests"></div></section></div></div></main>
+<script type="module">
+const $=x=>document.getElementById(x), config=await (await fetch('/config')).json(), js=JSON.stringify;
+$('badge').textContent=config.live?'● '+config.model+' · 调用可能计费':'● 离线演示 · 无需 API Key';
+$('connection').hidden=!config.editable;
+$('model').value=config.model;
+$('setup').hidden=config.live;
+$('disconnect').hidden=!config.live;
+if(config.live)$('status').textContent='已连接 '+config.model+'，点击运行实验才会发送任务。';
+async function changeConnection(connect){
+ const payload=connect?{url:$('endpoint').value.trim(),model:$('model').value.trim(),token:$('secret').value.trim()}:{};
+ if(connect&&(!payload.url.startsWith('https://')||!payload.model||!payload.token)){
+  $('status').textContent='请填写 HTTPS 地址、模型名和 API Key。';return
+ }
+ $('secret').value='';
+ const controls=document.querySelectorAll('input,button,select,textarea');
+ controls.forEach(c=>c.disabled=true);
+ $('status').textContent=connect?'正在测试连接…':'正在断开…';
+ try{
+  const res=await fetch(connect?'/connect':'/disconnect',{method:'POST',headers:{'Content-Type':'application/json'},body:js(payload)});
+  if(!res.ok)throw Error('服务忙或配置已改变，请刷新后重试。');
+  const data=await res.json();
+  if(data.error)throw Error(data.error);
+  location.reload();
+ }catch(e){$('status').textContent=e.message;controls.forEach(c=>c.disabled=false)}
+}
+$('connect').onclick=()=>changeConnection(true);
+$('disconnect').onclick=()=>changeConnection(false);
+$('note').textContent=config.live?'模型只接收公开样例，保留测试在生成结束后运行。':'各角色使用预设回复，QuickJS 实际执行代码。演示结果仅验证流程。';
+if(config.live)config.tasks.custom=['自定义任务','输入函数需求，并提供至少两条测试。'];
+for(const [k,[name]] of Object.entries(config.tasks))$('task').add(new Option(name,k));
+for(const [k,name] of Object.entries(config.modes))$('mode').add(new Option(name,k));
+$('mode').value=config.live?'direct':'team';
+function reset(){
+ $('replayed').hidden=true;
+ $('desc').textContent=config.tasks[$('task').value][1];$('custom').hidden=$('task').value!=='custom';
+ for(const id of ['events','tests','stats','preview'])$(id).replaceChildren();
+ $('before').hidden=true;$('code').textContent='// 等待运行';$('score').textContent='测试结果';
+}
+$('task').onchange=$('mode').onchange=reset;reset();
+function add(parent,tag,text,cls=''){const el=document.createElement(tag);el.textContent=text;el.className=cls;parent.append(el);return el}
+function show(e){
+ if(e.delta){$('preview').append(e.delta);return}
+ $('preview').replaceChildren();
+ if(e.error)throw Error(e.error);
+ if(!e.result){
+ const a=add($('events'),'article','');add(a,'strong',e.role);
+ add(a,'small',' · +'+e.elapsed_ms+' ms'+(e.tool?' · '+e.tool:'')+(e.total_tokens!=null?' · '+e.total_tokens+' tokens':''));
+ if(['Coder','Debugger','Reviewer'].includes(e.role))$('code').textContent=e.text;
+ add(a,'div',e.role==='Tester'?JSON.parse(e.text).map(t=>js(t.args)+' → '+js(t.actual)+(t.ok?' ✓':'  预期 '+js(t.expected))).join('\n'):e.text);
+ return}
+ const r=e.result;$('code').textContent=r.code;$('before').hidden=r.initial===r.code;$('initial').textContent=r.initial;
+ $('stats').textContent=r.seconds+' s · '+r.calls+' 次调用 · '+(r.tokens??'未知')+' tokens';
+ const all=[...r.public,...r.held];$('score').textContent='测试通过 '+all.filter(t=>t.ok).length+' / '+all.length;
+ all.forEach((t,i)=>add($('tests'),'div',(t.ok?'✓ ':'✗ ')+(i<r.public.length?'公开 ':'保留 ')+js(t.args)+' → '+js(t.actual)+(t.ok?'':'  预期 '+js(t.expected)), 'row '+(t.ok?'pass':'fail')));
+}
+$('run').onclick=async()=>{
+ reset();const controls=document.querySelectorAll('select,button,textarea');controls.forEach(c=>c.disabled=true);$('run').textContent='运行中…';
+ try{
+ const key=$('task').value;
+ const res=await fetch('/run',{method:'POST',headers:{'Content-Type':'application/json'},body:js({key,live:config.live,mode:$('mode').value,spec:$('spec').value,cases:key==='custom'?JSON.parse($('cases').value):[]})});
+ if(!res.ok)throw Error('请检查测试格式或稍后重试 '+res.status);
+ let pending='';for await(const chunk of res.body.pipeThrough(new TextDecoderStream())){const lines=(pending+chunk).split('\n');pending=lines.pop();for(const line of lines)show(JSON.parse(line))}
+ }catch(e){add($('events'),'div',e.message,'fail')}finally{controls.forEach(c=>c.disabled=false);$('run').textContent='运行实验 →'}
+};
+function switchTab(report){
+ $('summary').hidden=!report;$('workspace').hidden=report;
+ $('lab').classList.toggle('active',!report);$('bench').classList.toggle('active',report);
+}
+$('lab').onclick=()=>switchTab(false);$('bench').onclick=()=>switchTab(true);
+function renderReport(data){
+ const body=document.createDocumentFragment();
+ for(const [key,label] of Object.entries(config.modes)){
+  const m=data.metrics[key],pct=100*m.passed/m.count;
+  if(!Number.isFinite(pct)||m.count!==data.repeat*data.tasks.length)throw Error();
+  const tr=add(body,'tr','');add(tr,'td',label);
+  const cell=add(tr,'td',''),bar=add(cell,'progress','');bar.max=100;bar.value=pct;
+  cell.append(pct.toFixed(1)+'%');
+  for(const value of [m.passed+' / '+m.count,m.seconds==null?null:(m.seconds*1000).toFixed(1)+' ms',m.repairs,m.calls,m.tokens,m.errors])add(tr,'td',value??'—');
+ }
+ $('rows').replaceChildren(body);
+ $('source').textContent=(data.live?'真实模型 · '+data.model:'离线脚本回归')+' · '+data.tasks.length+' 题 × '+data.repeat+' 轮 × 4 种策略';
+ $('warning').textContent=data.live?'不同策略的调用预算不同。缺失用量或存在接口错误时，相关均值显示为 —。':'初稿刻意包含错误，修复稿预先编写。此表只验证程序流程，无法评价模型能力。';
+ $('stamp').textContent='题库指纹 '+data.fingerprint.slice(0,12)+' · Python '+data.python+' · '+(data.stream?'流式':'非流式')+' · '+(data.tools?'工具调用':'文本模式');
+ $('paired').hidden=!data.paired||!data.paired.direct;
+ const example=data.regression;
+ $('regression').hidden=!example;
+ if(example){
+  $('reason').textContent='数字应排在字母前。初稿通过所有用例，改写后有 '+example.failedPublic+' 个公开用例和 '+example.failedHeld+' 个保留用例失败。最小反例为 '+js(example.input)+'。';
+  $('oldResult').textContent='初稿输出 '+js(example.before);
+  $('newResult').textContent='终稿输出 '+js(example.after);
+  $('oldCode').textContent=example.initial;
+  $('newCode').textContent=example.code;
+ }
+ if(!$('paired').hidden){
+  const n=data.paired.direct.count;
+  $('warning').textContent='已记录 '+data.recordCount+' / '+(data.targetTasks*4)+' 组任务，取得 '+data.completeOutputs+' 份终稿。上表只纳入四组都有记录的题，接口失败计入未通过。';
+  $('scope').textContent='下表仅比较 '+n+' 道结果齐全的题。平均耗时和用量不包括超时尝试，已记录 '+data.timeoutCount+' 次超时。';
+  $('matched').replaceChildren();
+  for(const [key,label] of Object.entries(config.modes)){
+   const m=data.paired[key],tr=add($('matched'),'tr','');
+   for(const text of [label,m.passed+' / '+m.count,m.seconds.toFixed(2)+' s',m.tokens.toFixed(1)])add(tr,'td',text);
+  }
+ }
+}
+$('file').onchange=async e=>{
+ try{renderReport(JSON.parse(await e.target.files[0].text()))}
+ catch{$('warning').textContent='导入失败，请选择由 --bench 生成的 .summary.json 文件。'}
+};
+const samples=await (await fetch('/sample')).json();
+$('actual').onclick=()=>renderReport(samples.huawei);
+$('advanced').hidden=!samples.advanced;
+$('advanced').onclick=()=>renderReport(samples.advanced);
+$('fixture').onclick=()=>renderReport(samples);
+$('replay').onclick=()=>{
+ const r=samples.repair;
+ $('task').value=r.task;$('mode').value=r.mode;
+ reset();switchTab(false);$('replayed').hidden=false;
+ for(const event of r.events)show(event);
+ show({result:r});
+};
+renderReport(samples.huawei);
+if(location.hash==='#advanced'&&samples.advanced){switchTab(true);renderReport(samples.advanced)}
+else if(location.hash==='#results')switchTab(true);
+else if(location.hash==='#repair')$('replay').click();
+else if(!config.live)$('run').click();
+</script></html>

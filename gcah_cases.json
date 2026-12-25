@@ -1,0 +1,32 @@
+{
+  "stable-deduplication": {
+    "title": "去重并保留顺序",
+    "spec": "实现 stableUnique，保留第一次出现的顺序，正确处理 0 和空字符串。",
+    "draft": "values => values.filter(Boolean).sort()",
+    "fixed": "values => [...new Set(values)]"
+  },
+  "empty-average": {
+    "title": "空集合和数值聚合",
+    "spec": "实现平均值，空数组返回 null，不能忽略零值。",
+    "draft": "values => values.reduce((a, b) => a + b, 0) / values.length",
+    "fixed": "values => values.length === 0 ? null : values.reduce((a, b) => a + b, 0) / values.length"
+  },
+  "immutable-sort": {
+    "title": "排序不修改输入",
+    "spec": "按数值升序返回排序后的新数组，保持输入数组不变。",
+    "draft": "values => values.sort()",
+    "fixed": "values => [...values].sort((a, b) => a - b)"
+  },
+  "unicode-reversal": {
+    "title": "Unicode 字符反转",
+    "spec": "按 Unicode 码点反转字符串，不把 emoji 的代理对拆开。无需实现字素簇。",
+    "draft": "text => text.split('').reverse().join('')",
+    "fixed": "text => [...text].reverse().join('')"
+  },
+  "utc-leap-day": {
+    "title": "UTC 日期与闰年",
+    "spec": "nextDay 接受 YYYY-MM-DD，返回 UTC 下一日，能处理闰年和跨年。",
+    "draft": "date => date.slice(0,8) + String(Number(date.slice(8))+1).padStart(2,'0')",
+    "fixed": "date => { const instant=new Date(`${date}T00:00:00.000Z`); instant.setUTCDate(instant.getUTCDate()+1); return instant.toISOString().slice(0,10); }"
+  }
+}
